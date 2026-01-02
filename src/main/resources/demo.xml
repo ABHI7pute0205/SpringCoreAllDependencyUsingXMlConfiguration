@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN"
+			"https://www.springframework.org/dtd/spring-beans-2.0.dtd">
+
+<!-- single beans contain multiple bean means bean mhanje class cha object -->
+<beans>
+	<!-- this is SetterInjection id="ref" jya class cha object create honar 
+		tya cha la point kar to ha ref class mhanje jya class cha object create kara 
+		y cha to classs he sagl internally spring container maintain kar t eith object 
+		creation without new keyword hot -->
+	<bean id="e" class="EmployeeSetterInjection">
+		<property name="id" value="1" />
+		<property name="name" value="ABc" />
+		<property name="sal" value="10000" />
+	</bean>
+
+	<!--this is Constructor injection -->
+	<bean id="constructorRef" class="EmpConstructorInjection">
+	</bean>
+
+	<!--this is Parameterize Constructor injection -->
+	<!-- yat constructor-arg madhe value tya parameter la kay value dya y che 
+		te type i.e contya type cha parameter ye te index means kon tya number cha 
+		parameter ye te -->
+	<bean id="paraCon" class="EmpParameteriseConstructorInjection">
+		<constructor-arg value="10" type="int" index="0" />
+		<constructor-arg value="20" type="int" index="1" />
+		<constructor-arg value="Ramesh"
+			type="java.lang.String" index="2" />
+	</bean>
+
+	<!-- this bean object for collection dependency -->
+	<!-- <property name="names"> he je names aal ye te setNames madhun aal ye 
+		te n he same pahije nahi tar error yeto and yat fakt list ch chal te -->
+	<bean id="collRef" class="CollectionDependency">
+		<property name="names">
+			<list>
+				<value>Sai</value>
+				<value>Prashant</value>
+				<value>Aditya</value>
+			</list>
+		</property>
+	</bean>
+
+	<!-- Map Dependency -->
+	<bean id="mapRef" class="MapDependency">
+		<property name="maps">
+			<map>
+				<entry key="1" value="ABC" />
+				<entry key="2" value="BCD" />
+				<entry key="3" value="XYZ" />
+			</map>
+		</property>
+	</bean>
+
+	<!-- Object Dependency -> in the case of this we need to call an object 
+		of the dependent class from target class manually -->
+	<!-- dependent class cha object creation dependent class la value set kelya -->
+	<bean id="depenRef" class="EmpObjectDependencyDependentClass">
+		<property name="name" value="ABC" />
+		<property name="id" value="1" />
+		<property name="sal" value="100000" />
+	</bean>
+	<!-- target class object passing -->
+	<!-- and target class madhun jevha depent class cha object create hoil tevha 
+		ch value set get hotil -->
+	<bean id="targetRef" class="CompanyObjectDependencyTargetClass">
+		<property name="employee" ref="depenRef" />
+	</bean>
+	<!-- __________________________________________________________________________ -->
+	<!-- Object Dependency by autoWiring use auto-wired="typeofautowiring" -->
+
+	<!--1. byName 2. byType 3. byConstructor 4. Auto-detect -->
+
+	<!-- byName -> madhe je <bean id="employee" he "employee" name del ye te 
+		aani target class madhe mhaje company class mahde dependent class cha reference 
+		create kar ta na i.e. Employee cha tith je name del hot te ch eith pass kara 
+		y ch mhanje te check kar t name ne -->
+
+	<!-- <bean id="employee" class="autoWiring.Employee"> <property name="id" 
+		value="1"></property> <property name="name" value="XYZ"/> <property name="sal" 
+		value="150000"/> </bean> -->
+
+	<!-- ha jo id dela c to clientApplication madhe call kara y cha | clientApp 
+		madhe always Target class cha ch object create hoto -->
+
+	<!-- <bean id="c" class="autoWiring.Company" autowire="byName"></bean> -->
+
+	<!--__________________________________________________________________________________ -->
+	<!--2. byType -> yat je variable declared kel ye dependent class madhe tya 
+		n cha type kon ta ye tya nusar compaire kel jat -->
+	<!-- <bean id="c" class="autoWiring.Company" autowire="byType"></bean> -->
+
+	<!--__________________________________________________________________________________ -->
+	<!-- 3. byConstructor -> means in this when we pass an object parameter 
+		in a constructor then constructor autowiring get executed and |autowire="constructor" 
+		mahde by pass nahi kara y cha nahi tar error yeto simply constructor| -->
+
+	<bean id="employee" class="autoWiring.Employee">
+		<property name="id" value="1" />
+		<property name="name" value="ABCDE" />
+		<property name="sal" value="45800" />
+	</bean>
+
+	<bean id="c" class="autoWiring.Company" autowire="constructor"></bean>
+
+	<!--4. auto-detect -> checks the constructor object dependency ye ka nahi 
+		nasli tar byType ne check kar t -->
+
+	<!-- <bean id="c" class="autoWiring.Company" autowire="autodetect"></bean>
+ -->
+	<!-- ObjectDependency madhe kay hot aaply la manually dependent class chya 
+		object cha reference target class madhe pass kara va lag to [<bean id="targetRef" 
+		class="CompanyObjectDependencyTargetClass"> <property name="employee" ref="depenRef" 
+		/> </bean>]he as 
+		BUT autowiring cha jar use kela tar te automatically hot tith fakt autowire="typeOfAutoWiring" 
+		pass kara y cha i.e. 1. byName 2. byType 3. byConstructor 4. auto-detect 
+		he pass kara y ch tya t 
+		<bean id="c" class="autoWiring.Company" autowire="autodetect"></bean>  yevdh ch
+		 kara va lag t-->
+
+	<!--bean Scopes i.e. 1. Singleton 	2. prototype  -->
+	
+		<bean id="e1" class="beanScope.Employee" scope="prototype">
+		</bean>
+</beans>
